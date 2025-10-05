@@ -49,6 +49,7 @@
 ;; Define an NFT for achievements
 (define-non-fungible-token fitness-achievement-nft uint)
 
+
 ;; Track the last NFT ID
 (define-data-var last-nft-id uint u0)
 
@@ -64,8 +65,9 @@
 )
 
 (define-read-only (get-token-uri (token-id uint))
-  (ok none) ;; Return none if no metadata URI; can be updated to return a string if metadata exists
+  (ok (some "ipfs://bafkreiejb6tl4fnmbnypg37wg6k55nul3gqcxgioay5qdifct6q7cs62cy"))
 )
+
 
 (define-read-only (get-owner (token-id uint))
   (ok (nft-get-owner? fitness-achievement-nft token-id))
@@ -147,3 +149,8 @@
 (define-read-only (get-progress-history (user principal) (date uint))
   (map-get? user-daily-progress { user: user, date: date })
 )
+
+
+
+
+
